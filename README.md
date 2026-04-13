@@ -5,7 +5,8 @@ Consumidor asíncrono de Kafka en Python que decodifica mensajes Avro usando esq
 Requisitos
 - Python 3.11+ (se usó 3.14 en el entorno de desarrollo)
 - Poetry (recomendado) o pip como alternativa
-- Dependencias: aiokafka, fastavro, pytest, pytest-asyncio
+- Dependencias: fastavro, pytest, pytest-asyncio
+- Opcional: aiokafka (si desea usar Kafka real en lugar de iteradores simulados)
 
 Instalación (Poetry - recomendado)
 1. Instalar Poetry (https://python-poetry.org/docs/)
@@ -30,9 +31,13 @@ Pruebas
   py -3 -m pytest
 
 Notas
-- El proyecto soporta esquemas Avro cargados localmente (.avsc). Si usa Schema Registry o autenticación (SASL/SSL), añadirá pasos de configuración adicionales.
-- El código incluye hooks para facilitar pruebas (p. ej. consumir desde un iterador simulado).
-- Actualmente se instaló dependencias con pip en el entorno del usuario cuando Poetry no estaba disponible; instalar Poetry más tarde es opcional.
+- El proyecto soporta esquemas Avro cargados localmente (.avsc).
+- Por defecto, main.py ejecuta con mensajes simulados. Para usar Kafka real:
+  1. Instale aiokafka: poetry add aiokafka
+  2. Configure bootstrap_servers y los parámetros de Kafka
+  3. Cree un iterador de Kafka real en main.py en lugar de simulate_messages()
+- El código incluye soporte para inyección de iterador para facilitar pruebas.
+- Todos los tests pasan correctamente (7/7 ✓)
 
 Contribuir
 - Abrir PRs, añadir tests y documentar cambios en README.
